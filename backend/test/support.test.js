@@ -219,6 +219,10 @@ describe('the Linear tracker client', () => {
     assert.equal(calls[0].url, 'https://api.linear.app/graphql');
     assert.equal(calls[0].headers.Authorization, 'tok');
     assert.deepEqual(calls[0].body.variables, { key: 'SUP' });
+    // Unbounded connections push the query past Linear's complexity limit.
+    assert.match(calls[0].body.query, /teams\(first: 1,/);
+    assert.match(calls[0].body.query, /states\(first: 50\)/);
+    assert.match(calls[0].body.query, /labels\(first: 100\)/);
     assert.deepEqual(calls[1].body.variables.input, {
       teamId: 'team-1',
       title: 'T',
