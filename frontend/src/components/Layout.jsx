@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { useApi } from '../hooks/useApi.js';
 import { productImage } from '../lib/format.js';
 import Logo, { WolfMark } from './brand/Logo.jsx';
 import AssistantWidget from './assistant/AssistantWidget.jsx';
@@ -89,6 +90,16 @@ function AddedToast() {
       )}
     </div>
   );
+}
+
+/** Shown only when the support tracker is configured; carries the page it was clicked on. */
+function ReportProblemLink() {
+  const { data } = useApi('/support/config');
+  const { pathname, search } = useLocation();
+  if (!data?.enabled || pathname === '/report-a-problem') return null;
+  // Only a search keeps its query; elsewhere it can hold a reset token.
+  const from = pathname === '/search' ? pathname + search : pathname;
+  return <Link to={`/report-a-problem?from=${encodeURIComponent(from)}`}>Report a problem</Link>;
 }
 
 export default function Layout() {
@@ -200,6 +211,7 @@ export default function Layout() {
           <nav aria-label="Footer">
             <Link to="/search?q=">Shop all</Link>
             <Link to="/status">System status</Link>
+            <ReportProblemLink />
           </nav>
         </div>
       </footer>
