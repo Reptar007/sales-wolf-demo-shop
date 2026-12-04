@@ -116,6 +116,7 @@ Promo codes:
 | Code       | Effect                   |
 | ---------- | ------------------------ |
 | `WOLF10`   | 10% off                  |
+| `WOLF20`   | 20% off (fall sale)      |
 | `PACK20`   | $20 off orders of $100+  |
 | `HOWL2024` | Expired (shows an error) |
 

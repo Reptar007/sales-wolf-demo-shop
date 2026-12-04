@@ -74,6 +74,31 @@ describe('commerce', { skip: !hasTestDatabase() && 'TEST_DATABASE_URL not set' }
     assert.equal(clamped.body.pageSize, 48);
   });
 
+  test('WOLF20 takes 20% off for the fall sale, and WOLF10 still works', async () => {
+    const shopper = createClient(app.baseUrl);
+    const variant = await firstVariant(shopper, 'cast-iron-skillet');
+    await shopper.json('/api/cart/items', {
+      method: 'POST',
+      body: { variantId: variant.id, quantity: 2 },
+    });
+    const subtotal = variant.priceCents * 2;
+
+    const fall = await shopper.json('/api/cart/promo', {
+      method: 'POST',
+      body: { code: 'wolf20' },
+    });
+    assert.equal(fall.status, 200);
+    assert.equal(fall.body.cart.promo.code, 'WOLF20');
+    assert.equal(fall.body.cart.totals.discountCents, Math.round(subtotal * 0.2));
+
+    const regular = await shopper.json('/api/cart/promo', {
+      method: 'POST',
+      body: { code: 'WOLF10' },
+    });
+    assert.equal(regular.status, 200);
+    assert.equal(regular.body.cart.totals.discountCents, Math.round(subtotal * 0.1));
+  });
+
   test('a guest completes a purchase and sees the confirmation', async () => {
     const shopper = createClient(app.baseUrl);
     const variant = await firstVariant(shopper, 'cast-iron-skillet');
