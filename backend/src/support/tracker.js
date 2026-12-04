@@ -37,14 +37,20 @@ export class TrackerError extends Error {
   }
 }
 
+/**
+ * Every connection is bounded on purpose. Linear scores a query by multiplying
+ * nested page sizes and rejects anything over 10,000 points; left at their
+ * defaults (50 teams, each with 50 statuses and 250 labels) this one scored
+ * about 32,000 and every report failed.
+ */
 const TEAM_QUERY = `
   query SupportTeam($key: String!) {
-    teams(filter: { key: { eq: $key } }) {
+    teams(first: 1, filter: { key: { eq: $key } }) {
       nodes {
         id
         key
-        states { nodes { id name type } }
-        labels(first: 250) { nodes { id name parent { name } } }
+        states(first: 50) { nodes { id name type } }
+        labels(first: 100) { nodes { id name parent { name } } }
       }
     }
   }
