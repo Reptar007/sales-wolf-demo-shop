@@ -154,6 +154,30 @@ afterwards so the credential card stays true.
 Both are wiped by **Reset demo data** and by the nightly reset, so no prospect
 can read a previous prospect's conversation.
 
+## Report a problem (customer-reported bugs)
+
+A shopper-facing form at `/report-a-problem`, linked from the footer of every
+storefront page. It files a ticket in WolfMart's own demo Linear workspace:
+
+- Team **Support** (`SUP`), in the **Triage** inbox
+- Labels **customer-reported** and one **Area** label (Catalog, Search, Cart,
+  Checkout, Promotions, Account), chosen in the form and pre-filled from the
+  page the shopper came from
+- The shopper sees the ticket reference (for example `SUP-12`) on screen
+
+Demo script: flip a chaos flag, hit the bug as a shopper, click **Report a
+problem** in the footer, send the report, show the ticket in Linear Triage, then
+click **Run** on the coverage loop in the QA Wolf workspace.
+
+Setup: create an API key in the demo Linear workspace (scoped to the Support
+team and to creating issues, if offered) and set it on this app as
+`SUPPORT_TRACKER_TOKEN`. `SUPPORT_TRACKER_TEAM` defaults to `SUP`. With no token
+the footer link and the page do not render. Only ever use a key from the demo
+workspace here, never the internal toolkit's tracker key.
+
+Limits: five reports per visitor every ten minutes and sixty per day site-wide,
+because the form is public. A restart clears both counters.
+
 ## Troubleshooting
 
 | Symptom                                                  | Fix                                                                                                                                  |

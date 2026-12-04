@@ -19,6 +19,7 @@ import { AccountOrderPage, AccountPage } from './pages/AccountPage.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
 import DemoControlPage from './pages/DemoControlPage.jsx';
 import AgentConsolePage from './pages/AgentConsolePage.jsx';
+import ReportProblemPage from './pages/ReportProblemPage.jsx';
 
 export default function App() {
   return (
@@ -56,6 +57,7 @@ export default function App() {
         />
         <Route path="demo-inbox" element={<DemoInboxPage />} />
 
+        <Route path="report-a-problem" element={<ReportProblemPage />} />
         <Route path="status" element={<StatusPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

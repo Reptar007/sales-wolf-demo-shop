@@ -53,12 +53,16 @@ test('everything not on the allowlist is refused by default', () => {
   }
 });
 
-test('the Anthropic and Stripe APIs are permitted, and nothing else', () => {
+test('the Anthropic, Stripe and support tracker APIs are permitted, and nothing else', () => {
   assert.equal(isAllowedHost('api.anthropic.com'), true);
   assert.equal(isAllowedHost('api.stripe.com'), true);
+  assert.equal(isAllowedHost('api.linear.app'), true);
   assert.equal(isAllowedHost('stripe.com'), false);
   assert.equal(isAllowedHost('evil-stripe.com'), false);
-  assert.deepEqual([...ALLOWED_HOSTS], ['api.anthropic.com', 'api.stripe.com']);
+  // Only the API host: not the Linear app itself, and not a lookalike.
+  assert.equal(isAllowedHost('linear.app'), false);
+  assert.equal(isAllowedHost('api.linear.app.evil.com'), false);
+  assert.deepEqual([...ALLOWED_HOSTS], ['api.anthropic.com', 'api.stripe.com', 'api.linear.app']);
 });
 
 test('an explicit denial beats the allowlist', () => {

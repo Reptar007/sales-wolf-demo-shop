@@ -5,7 +5,8 @@
  * assistant, which accepts arbitrary prospect input and is therefore the most
  * likely source of an SSRF or prompt-injection-driven fetch. This module is the
  * control that makes such a bug inert: the server can open exactly two classes
- * of outbound connection (the Anthropic API and the Stripe API) and nothing else.
+ * of outbound connection (the Anthropic API, the Stripe API, and WolfMart's own
+ * support tracker) and nothing else.
  *
  * This is the teeth behind the project's hard requirement — the public URL must
  * never be able to reach SalesWolf. Deploy isolation (separate app, separate DB,
@@ -29,8 +30,15 @@ import { Agent, buildConnector, setGlobalDispatcher } from 'undici';
 /**
  * The only hosts this server may talk to. Default-deny; everything else fails.
  * api.stripe.com: creating and checking PaymentIntents for Apple Pay / Google Pay.
+ * api.linear.app: filing "Report a problem" tickets in WolfMart's OWN demo-only
+ *   Linear workspace (support/tracker.js). Never the internal toolkit's workspace
+ *   or its key; the isolation guard still forbids that variable name here.
  */
-export const ALLOWED_HOSTS = Object.freeze(['api.anthropic.com', 'api.stripe.com']);
+export const ALLOWED_HOSTS = Object.freeze([
+  'api.anthropic.com',
+  'api.stripe.com',
+  'api.linear.app',
+]);
 
 /**
  * Not load-bearing — ALLOWED_HOSTS already denies these. Listed so that a block
