@@ -171,9 +171,21 @@ export default function CartPage() {
           <Link to="/">← Continue shopping</Link>
         </div>
         <OrderSummary totals={cart.totals} promoCode={cart.promo?.code}>
-          {toFreeShipping > 0 && (
-            <p className="muted summary__note">
-              Add {money(toFreeShipping)} more for free standard shipping.
+          {toFreeShipping > 0 ? (
+            <>
+              <p className="muted summary__note">
+                Add {money(toFreeShipping)} more for free standard shipping.
+              </p>
+              <progress
+                className="free-shipping-bar"
+                max={cart.freeShippingThresholdCents}
+                value={cart.freeShippingThresholdCents - toFreeShipping}
+                aria-label="Progress toward free standard shipping"
+              />
+            </>
+          ) : (
+            <p className="summary__note summary__note--ok" role="status">
+              {"You've unlocked free standard shipping."}
             </p>
           )}
           <PromoForm />
