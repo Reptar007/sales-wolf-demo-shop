@@ -156,7 +156,6 @@ export default function CartPage() {
   return (
     <div className="cart">
       <h1>Your cart</h1>
-      <p className="cart__note">Review your items before you check out.</p>
       <div className="cart__layout">
         <div>
           {error && (
