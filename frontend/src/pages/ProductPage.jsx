@@ -134,7 +134,7 @@ function ProductDetail({ product, related }) {
 
         <div className="product__info">
           <h1>{product.name}</h1>
-          <p className="product__ship-note">Demo orders ship instantly, because nothing really ships.</p>
+          <p className="product__ship-note">Demo orders ship instantly.</p>
           {product.ratingCount > 0 ? (
             <a href="#reviews" className="product__rating">
               <Rating value={product.ratingAverage} count={product.ratingCount} />
