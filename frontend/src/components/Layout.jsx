@@ -211,6 +211,7 @@ export default function Layout() {
           <nav aria-label="Footer">
             <Link to="/search?q=">Shop all</Link>
             <Link to="/status">System status</Link>
+            <Link to="/search?q=help">Help</Link>
             <ReportProblemLink />
           </nav>
         </div>
