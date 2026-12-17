@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
 
 jobs:
   # The isolation guard runs first and on its own, with no database. If WolfMart
