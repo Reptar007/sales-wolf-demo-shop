@@ -214,6 +214,9 @@ export default function Layout() {
             <ReportProblemLink />
           </nav>
         </div>
+        <p className="footer__legal">
+          © {new Date().getFullYear()} WolfMart. A QA Wolf demo store.
+        </p>
       </footer>
 
       <AddedToast />
